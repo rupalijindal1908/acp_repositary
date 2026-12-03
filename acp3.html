@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>contact us</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <style>
+        :root {
+            --bg: #ffffff;
+            --tint: #fff6f5;
+            --text: #333333;
+            --muted: #666666;
+            --line: #d8dde6;
+            --orange: #ff5a43;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 72px;
+        }
+
+        body {
+            padding-top: 56px;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Montserrat', Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        .navbar-brand {
+            font-weight: 600;
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -1px;
+        }
+
+        .label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .form-control {
+            background: var(--bg);
+            color: var(--text);
+            border: 1px solid var(--line);
+            border-radius: 4px;
+        }
+
+        .form-control:focus {
+            background: var(--bg);
+            color: var(--text);
+            border-color: var(--orange);
+            box-shadow: 0 0 0 3px rgba(255, 90, 67, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <section id="contact" class="py-5">
+        <div class="container">
+            <div class="row rule pt-4">
+                <div class="col-md-3 mb-3">
+                    <p class="label">Contact</p>
+                </div>
+                <div class="col-md-9">
+                    <h2 class="mb-3">Say hello</h2>
+                    <p class="mb-4">Want to ask a question or share an idea? <strong>How it works:</strong> 1. Fill
+                        in the form. 2. Press Send message. 3. Your email app opens with your message ready. Press
+                        send there and it reaches me. This page never stores what you type.</p>
+                    <form id="form" class="col-lg-8 px-0" novalidate>
+                        <div class="form-group">
+                            <label for="name" class="label">Name</label>
+                            <input class="form-control" id="name">
+                            <div class="invalid-feedback">Enter at least 2 letters.</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" class="label">Email</label>
+                            <input class="form-control" id="email">
+                            <div class="invalid-feedback">Enter a valid email address.</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="message" class="label">order</label>
+                            <textarea class="form-control" id="message" rows="3"></textarea>
+                            <div class="invalid-feedback">Write at least 10 characters.</div>
+                        </div>
+                        <button class="btn btn-primary">Send message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script>
+        const MY_EMAIL = 'your.email@example.com'; // change this to an address an adult agrees to show
+        const form = document.getElementById('form');
+        const nameBox = document.getElementById('name');
+        const emailBox = document.getElementById('email');
+        const messageBox = document.getElementById('message');
+
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            const nameOk = nameBox.value.trim().length >= 2;
+            const emailOk = emailBox.value.includes('@');
+            const messageOk = messageBox.value.trim().length >= 10;
+            nameBox.classList.toggle('is-invalid', !nameOk);
+            emailBox.classList.toggle('is-invalid', !emailOk);
+            messageBox.classList.toggle('is-invalid', !messageOk);
+            if (nameOk && emailOk && messageOk) {
+                const subject = 'Portfolio message from ' + nameBox.value.trim();
+                const body = messageBox.value.trim() + '\n\nFrom: ' + emailBox.value.trim();
+                window.location.href = 'mailto:' + MY_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' +
+                    encodeURIComponent(body);
+                form.reset();
+            }
+        });
+    </script>
+</body>
+
+</html>
